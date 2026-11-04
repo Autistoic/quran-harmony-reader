@@ -19,7 +19,7 @@ export const SurahNavigation = ({ currentSurah, onNavigate }: SurahNavigationPro
 
   return (
     <>
-      <div className="mb-6 flex min-w-0 items-center justify-between gap-1 rounded-2xl border border-border/60 bg-card/60 p-2 shadow-xs backdrop-blur-md sm:gap-4">
+      <div className="mb-3 flex min-h-12 min-w-0 items-center justify-between gap-1 rounded-2xl border border-border/60 bg-card/60 p-1.5 shadow-xs backdrop-blur-md sm:gap-3 sm:p-2">
         {/* Previous Button */}
         <Button
           variant="ghost"
@@ -40,7 +40,7 @@ export const SurahNavigation = ({ currentSurah, onNavigate }: SurahNavigationPro
         <button
           type="button"
           onClick={() => setSelectorOpen(true)}
-          className="group flex min-w-0 max-w-full flex-1 items-center justify-center gap-1 overflow-hidden rounded-xl border border-border/80 bg-background/80 px-1.5 py-1.5 shadow-2xs transition-all hover:border-primary/40 hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:gap-2 sm:px-3"
+          className="group flex min-w-0 max-w-full flex-1 items-center justify-center gap-1 overflow-hidden rounded-xl border border-border/80 bg-background/80 px-1.5 py-1 shadow-2xs transition-all hover:border-primary/40 hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-none sm:gap-2 sm:px-3"
           title={t("nav.selectSurah") || "Seleccionar Sura"}
         >
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">

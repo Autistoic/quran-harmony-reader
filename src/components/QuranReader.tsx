@@ -72,7 +72,7 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                 <div className="absolute inset-0 bg-radial from-primary via-transparent to-transparent" />
             </div>
 
-            <main className="relative max-w-3xl mx-auto px-4 py-6 md:py-10">
+            <main className="relative mx-auto max-w-3xl px-4 py-4 md:py-6">
                 {/* Surah Navigation selector & prev/next */}
                 {onNavigate && (
                     <SurahNavigation currentSurah={effectiveSurah} onNavigate={onNavigate} />
