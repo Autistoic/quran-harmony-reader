@@ -124,57 +124,51 @@ export const surahAlIkhlas: Surah = {
     arabicName: "الإخلاص",
     audioUrl: "https://archive.org/download/112.-ihlas-suresi/112.Ihlas%20suresi.mp3",
     verses: [
-        // {
-        //     arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
-        //     transliteration: "bismi llāhi r-raḥmāni r-raḥīm",
-        //     wordTimings: [
-        //         { word: "بِسْمِ", translit: "bismi", start: 0.0, end: 0.8 },
-        //         { word: "ٱللَّهِ", translit: "llāhi", start: 0.8, end: 1.5 },
-        //         { word: "ٱلرَّحْمَـٰنِ", translit: "r-raḥmāni", start: 1.5, end: 2.5 },
-        //         { word: "ٱلرَّحِيمِ", translit: "r-raḥīm", start: 2.5, end: 3.8 }
-        //     ]
-        // },
         {
             arabic: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
             transliteration: "qul huwa llāhu aḥad",
+            translation: "Di: “Él es Al-lah, Uno.",
             verseNumber: 1,
             wordTimings: [
-                { word: "قُلْ", translit: "qul", start: 9.3, end: 9.9 },
-                { word: "هُوَ", translit: "huwa", start: 9.9, end: 10.4 },
-                { word: "ٱللَّهُ", translit: "llāhu", start: 10.4, end: 11.2 },
-                { word: "أَحَدٌ", translit: "aḥad", start: 11.2, end: 12.5 }
+                { word: "قُلْ", translit: "qul", translation: "Di", start: 9.3, end: 9.9 },
+                { word: "هُوَ", translit: "huwa", translation: "Él", start: 9.9, end: 10.4 },
+                { word: "ٱللَّهُ", translit: "llāhu", translation: "es Allah", start: 10.4, end: 11.2 },
+                { word: "أَحَدٌ", translit: "aḥad", translation: "el Único", start: 11.2, end: 12.5 }
             ]
         },
         {
             arabic: "ٱللَّهُ ٱلصَّمَدُ",
             transliteration: "allāhu ṣ-ṣamad",
+            translation: "Al-lah es el Absoluto.",
             verseNumber: 2,
             wordTimings: [
-                { word: "ٱللَّهُ", translit: "allāhu", start: 14.2, end: 15.2 },
-                { word: "ٱلصَّمَدُ", translit: "ṣ-ṣamad", start: 15.2, end: 16.8 }
+                { word: "ٱللَّهُ", translit: "allāhu", translation: "Allah", start: 14.2, end: 15.2 },
+                { word: "ٱلصَّمَدُ", translit: "ṣ-ṣamad", translation: "el Absoluto", start: 15.2, end: 16.8 }
             ]
         },
         {
             arabic: "لَمْ يَلِدْ وَلَمْ يُولَدْ",
             transliteration: "lam yalid wa-lam yūlad",
+            translation: "No engendró ni fue engendrado.",
             verseNumber: 3,
             wordTimings: [
-                { word: "لَمْ", translit: "lam", start: 18.5, end: 19.0 },
-                { word: "يَلِدْ", translit: "yalid", start: 19.0, end: 19.8 },
-                { word: "وَلَمْ", translit: "wa-lam", start: 19.8, end: 20.4 },
-                { word: "يُولَدْ", translit: "yūlad", start: 20.4, end: 21.8 }
+                { word: "لَمْ", translit: "lam", translation: "No", start: 18.5, end: 19.0 },
+                { word: "يَلِدْ", translit: "yalid", translation: "engendra", start: 19.0, end: 19.8 },
+                { word: "وَلَمْ", translit: "wa-lam", translation: "ni", start: 19.8, end: 20.4 },
+                { word: "يُولَدْ", translit: "yūlad", translation: "es engendrado", start: 20.4, end: 21.8 }
             ]
         },
         {
             arabic: "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
             transliteration: "wa-lam yakun lahū kufuwan aḥad",
+            translation: "Y no hay nada ni nadie que sea semejante a Él.",            
             verseNumber: 4,
             wordTimings: [
-                { word: "وَلَمْ", translit: "wa-lam", start: 23.3, end: 23.9 },
-                { word: "يَكُن", translit: "yakun", start: 24.1, end: 24.6 },
-                { word: "لَّهُۥ", translit: "lahū", start: 24.6, end: 26.6 },
-                { word: "كُفُوًا", translit: "kufuwan", start: 26.6, end: 27.3 },
-                { word: "أَحَدٌۢ", translit: "aḥad", start: 27.3, end: 28.2 }
+                { word: "وَلَمْ", translit: "wa-lam", translation: "Y no", start: 23.3, end: 23.9 },
+                { word: "يَكُن", translit: "yakun", translation: "existe", start: 24.1, end: 24.6 },
+                { word: "لَّهُۥ", translit: "lahū", translation: "para Él", start: 24.6, end: 26.6 },
+                { word: "كُفُوًا", translit: "kufuwan", translation: "equivalente", start: 26.6, end: 27.3 },
+                { word: "أَحَدٌۢ", translit: "aḥad", translation: "nadie", start: 27.3, end: 28.2 }
             ]
         }
     ]

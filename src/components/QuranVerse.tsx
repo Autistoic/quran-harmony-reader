@@ -97,7 +97,7 @@ export const QuranVerse = memo(({
                     editMode && 'cursor-pointer hover:bg-accent/30 ring-1 ring-border/60',
                     !editMode && onPlayWord && 'cursor-pointer hover:bg-primary/10',
                     isHighlighted &&
-                        'bg-accent/25 text-foreground ring-1.5 ring-accent/70 shadow-sm scale-[1.04]'
+                    'bg-accent/25 text-foreground ring-1.5 ring-accent/70 shadow-sm scale-[1.04]'
                 )}
             >
                 {text}
@@ -254,7 +254,7 @@ export const QuranVerse = memo(({
                                 <span
                                     onClick={!editMode && onPlayWord ? () => onPlayWord(verseIndex, wordIndex) : undefined}
                                     className={cn(
-                                        'mt-6 max-w-full min-w-0 font-transliteration text-muted-foreground italic leading-snug break-words [overflow-wrap:anywhere] rounded-md px-1 transition-all duration-200',
+                                        'mt-1 md:mt-6 max-w-full min-w-0 font-transliteration text-muted-foreground italic leading-snug break-words [overflow-wrap:anywhere] rounded-md px-1 transition-all duration-200',
                                         transliterationSizeClass,
                                         !editMode && onPlayWord && 'cursor-pointer hover:bg-accent/20',
                                         editMode && 'ring-1 ring-border/60',
