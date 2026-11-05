@@ -87,33 +87,31 @@ export const PrayerTimes = () => {
   if (!timings || prayers.length === 0) return null;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 mt-3 mb-2">
+    <div className="relative shrink-0">
       {/* Compact toggle bar */}
-      <div className="flex items-center justify-center">
-        <button
-          type="button"
-          onClick={() => setIsExpanded((prev) => !prev)}
-          className="group inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/70 bg-card/60 backdrop-blur-md text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all shadow-2xs"
-          aria-expanded={isExpanded}
-        >
-          <Clock3 className="h-3.5 w-3.5 text-primary" />
-          <span>
-            {t("prayer.next") || "Próxima oración"}:{" "}
-            <strong className="text-foreground">
-              {nextPrayerName} ({timings[nextPrayerName as keyof PrayerTimings] || ""})
-            </strong>
-          </span>
-          {isExpanded ? (
-            <ChevronUp className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
-          ) : (
-            <ChevronDown className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => setIsExpanded((prev) => !prev)}
+        className="group inline-flex h-9 items-center gap-1 rounded-full border border-border/70 bg-card/60 px-2 text-[10px] text-muted-foreground shadow-2xs backdrop-blur-md transition-all hover:border-primary/40 hover:text-foreground sm:gap-1.5 sm:px-2.5 sm:text-xs"
+        aria-expanded={isExpanded}
+      >
+        <Clock3 className="h-3.5 w-3.5 text-primary" />
+        <span className="whitespace-nowrap">
+          <span className="hidden md:inline">{t("prayer.next") || "Próxima oración"}: </span>
+          <strong className="text-foreground">
+            {nextPrayerName} ({timings[nextPrayerName as keyof PrayerTimings] || ""})
+          </strong>
+        </span>
+        {isExpanded ? (
+          <ChevronUp className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
+        ) : (
+          <ChevronDown className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
+        )}
+      </button>
 
       {/* Expanded prayer times list */}
       {isExpanded && (
-        <div className="mt-2.5 p-2 rounded-2xl border border-border/70 bg-card/80 backdrop-blur-md animate-in fade-in-50 zoom-in-95 duration-200">
+        <div className="absolute right-0 top-full z-50 mt-2.5 w-max max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/70 bg-card/95 p-2 shadow-md backdrop-blur-md animate-in fade-in-50 zoom-in-95 duration-200">
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {prayers.map((prayer) => {
               const isNext = prayer.name === nextPrayerName;

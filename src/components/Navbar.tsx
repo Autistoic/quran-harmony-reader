@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { BookOpen, Sparkles } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
+import { PrayerTimes } from "./PrayerTimes";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -71,6 +72,7 @@ export const Navbar = () => {
 
         {/* Right: Controls & Preferences */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {isQuran && <PrayerTimes />}
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

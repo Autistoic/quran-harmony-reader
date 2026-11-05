@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { QuranReader } from '@/components/QuranReader';
 import { getSurahById, surahs, Surah } from '@/data/surahs';
-import { PrayerTimes } from "@/components/PrayerTimes";
 import { Navbar } from "@/components/Navbar";
 import { WordAnalysisOverlay } from "@/features/word-analysis/components/WordAnalysisOverlay";
 
@@ -35,7 +34,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors">
       <Navbar />
-      <PrayerTimes />
       <QuranReader
         surah={currentSurah}
         onNavigate={handleSurahNavigate}
