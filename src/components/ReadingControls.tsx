@@ -40,7 +40,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 p-2 rounded-2xl bg-card/70 backdrop-blur-md border border-border/60 shadow-xs mb-6 text-xs",
+        "flex items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card/70 p-2 text-xs shadow-xs backdrop-blur-md mb-4",
         className
       )}
     >

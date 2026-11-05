@@ -72,7 +72,7 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                 <div className="absolute inset-0 bg-radial from-primary via-transparent to-transparent" />
             </div>
 
-            <main className="relative mx-auto max-w-3xl px-4 py-4 md:py-6">
+            <main className="relative mx-auto max-w-5xl px-4 py-4 md:py-6">
                 {/* Surah Navigation selector & prev/next */}
                 {onNavigate && (
                     <SurahNavigation currentSurah={effectiveSurah} onNavigate={onNavigate} />
@@ -96,7 +96,7 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                 {/* Verses Container */}
                 <section
                     aria-label={`Versículos de ${effectiveSurah.name}`}
-                    className="bg-card rounded-3xl border border-border/70 px-5 py-6 sm:px-8 sm:py-8 md:px-12 md:py-10 shadow-sm mb-8 transition-colors"
+                    className="mb-6 rounded-3xl border border-border/70 bg-card px-4 py-4 shadow-sm transition-colors sm:px-6 sm:py-6 md:px-10 md:py-8"
                 >
                     {effectiveSurah.verses.map((verse, index) => (
                         <QuranVerse

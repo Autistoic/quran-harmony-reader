@@ -14,7 +14,7 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-4">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-4">
         {/* Brand Lockup */}
         <Link
           to="/"
