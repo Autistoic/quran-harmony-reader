@@ -1,14 +1,6 @@
 import React from "react";
 import { Type, Languages, BookOpenText, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +41,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
       {/* Font scale control */}
       <div className="flex items-center gap-1 bg-background/80 rounded-xl p-1 border border-border/60">
         <span className="text-[10px] uppercase font-semibold text-muted-foreground px-2 hidden sm:inline">
-          {t("reader.fontSize") || "Tamaño"}
+          {t("reader.fontSize")}
         </span>
         <button
           type="button"
@@ -60,7 +52,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "bg-primary text-primary-foreground font-semibold shadow-xs"
               : "text-muted-foreground hover:text-foreground"
           )}
-          title="Normal"
+          title={t("reader.fontSizeNormal")}
         >
           A
         </button>
@@ -73,7 +65,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "bg-primary text-primary-foreground font-semibold shadow-xs"
               : "text-muted-foreground hover:text-foreground"
           )}
-          title="Grande"
+          title={t("reader.fontSizeLarge")}
         >
           A+
         </button>
@@ -86,7 +78,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "bg-primary text-primary-foreground font-semibold shadow-xs"
               : "text-muted-foreground hover:text-foreground"
           )}
-          title="Muy Grande"
+          title={t("reader.fontSizeExtraLarge")}
         >
           A++
         </button>
@@ -99,10 +91,10 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
           size="sm"
           onClick={onListen}
           className="h-8 gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-2.5 text-xs font-medium text-primary transition-all hover:bg-primary/20 sm:px-3"
-          title="Escuchar sura"
+          title={t("reader.listenSurah")}
         >
           <Play className="h-3.5 w-3.5" />
-          Escuchar
+          {t("reader.listen")}
         </Button>
         {/* Transliteration toggle button */}
         <Button
@@ -115,11 +107,11 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "border-primary/40 bg-primary/10 text-primary font-medium"
               : "border-transparent text-muted-foreground hover:text-foreground"
           )}
-          title={showTransliteration ? "Ocultar transliteración" : "Mostrar transliteración"}
+          title={t(showTransliteration ? "reader.hideTransliteration" : "reader.showTransliteration")}
           aria-pressed={showTransliteration}
         >
           <Type className="h-3.5 w-3.5" />
-          <span className="hidden md:inline">{t("reader.transliteration") || "Transliteración"}</span>
+          <span className="hidden md:inline">{t("reader.transliteration")}</span>
         </Button>
 
         {/* Word translation toggle button */}
@@ -133,11 +125,11 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "border-primary/40 bg-primary/10 text-primary font-medium"
               : "border-transparent text-muted-foreground hover:text-foreground"
           )}
-          title={showWordTranslation ? "Ocultar traducción por palabra" : "Mostrar traducción por palabra"}
+          title={t(showWordTranslation ? "reader.hideWordTranslation" : "reader.showWordTranslation")}
           aria-pressed={showWordTranslation}
         >
           <Languages className="h-3.5 w-3.5" />
-          <span className="hidden md:inline">{t("reader.wordTranslation") || "Por palabra"}</span>
+          <span className="hidden md:inline">{t("reader.wordTranslation")}</span>
         </Button>
 
         {/* Full verse translation toggle button */}
@@ -151,11 +143,11 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
               ? "border-primary/40 bg-primary/10 text-primary font-medium"
               : "border-transparent text-muted-foreground hover:text-foreground"
           )}
-          title={showVerseTranslation ? "Ocultar traducción de versos" : "Mostrar traducción de versos"}
+          title={t(showVerseTranslation ? "reader.hideVerseTranslation" : "reader.showVerseTranslation")}
           aria-pressed={showVerseTranslation}
         >
           <BookOpenText className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">{t("reader.verseTranslation") || "Verso completo"}</span>
+          <span className="hidden sm:inline">{t("reader.verseTranslation")}</span>
         </Button>
       </div>
     </div>
