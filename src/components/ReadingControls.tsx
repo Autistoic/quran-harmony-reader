@@ -1,5 +1,5 @@
 import React from "react";
-import { Type, Languages, BookOpenText, Eye, Check } from "lucide-react";
+import { Type, Languages, BookOpenText, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -21,6 +21,7 @@ interface ReadingControlsProps {
   onToggleWordTranslation: () => void;
   showVerseTranslation: boolean;
   onToggleVerseTranslation: () => void;
+  onListen: () => void;
   className?: string;
 }
 
@@ -33,6 +34,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
   onToggleWordTranslation,
   showVerseTranslation,
   onToggleVerseTranslation,
+  onListen,
   className,
 }) => {
   const { t } = useTranslation();
@@ -40,7 +42,7 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card/70 p-2 text-xs shadow-xs backdrop-blur-md mb-4",
+        "flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card/70 p-2 text-xs shadow-xs backdrop-blur-md mb-4",
         className
       )}
     >
@@ -91,7 +93,17 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
       </div>
 
       {/* Visibility Toggles */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-end gap-1.5">
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={onListen}
+          className="h-8 gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-2.5 text-xs font-medium text-primary transition-all hover:bg-primary/20 sm:px-3"
+          title="Escuchar sura"
+        >
+          <Play className="h-3.5 w-3.5" />
+          Escuchar
+        </Button>
         {/* Transliteration toggle button */}
         <Button
           variant={showTransliteration ? "secondary" : "ghost"}

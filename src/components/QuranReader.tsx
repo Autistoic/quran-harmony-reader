@@ -17,6 +17,7 @@ interface QuranReaderProps {
 }
 
 export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
+    const [isAudioPlayerVisible, setIsAudioPlayerVisible] = useState(false);
     const { t } = useTranslation();
     const {
         effectiveData: effectiveSurah,
@@ -46,6 +47,23 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
         playFromTime,
     } = useAudioSync(effectiveSurah);
 
+    const startSurahPlayback = () => {
+        setIsAudioPlayerVisible(true);
+        playFromVerse(0);
+    };
+    const startVersePlayback = (verseIndex: number) => {
+        setIsAudioPlayerVisible(true);
+        playFromVerse(verseIndex);
+    };
+    const startWordPlayback = (verseIndex: number, wordIndex: number) => {
+        setIsAudioPlayerVisible(true);
+        playFromWord(verseIndex, wordIndex);
+    };
+    const startTimedPlayback = (time: number) => {
+        setIsAudioPlayerVisible(true);
+        playFromTime(time);
+    };
+
     const {
         getCurrentTime,
         editMode,
@@ -66,7 +84,7 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
     } = useReaderState(effectiveSurah.verses, currentTime, effectiveSurah.id);
 
     return (
-        <div className="min-h-screen bg-background pb-28 sm:pb-32 transition-colors">
+        <div className={`min-h-screen bg-background transition-colors ${isAudioPlayerVisible ? 'pb-24 sm:pb-28' : 'pb-8'}`}>
             {/* Background subtle radial pattern */}
             <div className="fixed inset-0 opacity-5 pointer-events-none">
                 <div className="absolute inset-0 bg-radial from-primary via-transparent to-transparent" />
@@ -91,6 +109,7 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                     onToggleWordTranslation={() => setShowWordTranslation((prev) => !prev)}
                     showVerseTranslation={showTranslation}
                     onToggleVerseTranslation={toggleTranslation}
+                    onListen={startSurahPlayback}
                 />
 
                 {/* Verses Container */}
@@ -105,14 +124,14 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                             verse={verse}
                             verseIndex={index}
                             currentWord={currentWord?.verseIndex === index ? currentWord : null}
-                            onPlayVerse={playFromVerse}
+                            onPlayVerse={startVersePlayback}
                             onPauseVerse={pause}
-                            onPlayWord={playFromWord}
+                            onPlayWord={startWordPlayback}
                             editMode={editMode}
                             isPlaying={isPlaying}
                             getCurrentTime={getCurrentTime}
                             onUpdateTiming={setWordTiming}
-                            onPlayFromTime={playFromTime}
+                            onPlayFromTime={startTimedPlayback}
                             onPauseAudio={pause}
                             openCursor={openCursor}
                             onOpenCursorChange={setOpenCursor}
@@ -128,21 +147,23 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                 </section>
 
                 {/* Sticky Audio Player Floating Bar */}
-                <div className="fixed bottom-4 left-4 right-4 max-w-xl mx-auto z-30">
-                    <AudioPlayer
-                        isPlaying={isPlaying}
-                        currentTime={currentTime}
-                        duration={duration}
-                        playbackRate={playbackRate}
-                        onToggle={toggle}
-                        onSeek={seek}
-                        onRestart={restart}
-                        onSkip={skip}
-                        onPlaybackRateChange={setPlaybackRate}
-                        title={effectiveSurah.name}
-                        playbackError={playbackError}
-                    />
-                </div>
+                {isAudioPlayerVisible && (
+                    <div className="fixed inset-x-0 bottom-0 z-40">
+                        <AudioPlayer
+                            isPlaying={isPlaying}
+                            currentTime={currentTime}
+                            duration={duration}
+                            playbackRate={playbackRate}
+                            onToggle={toggle}
+                            onSeek={seek}
+                            onRestart={restart}
+                            onSkip={skip}
+                            onPlaybackRateChange={setPlaybackRate}
+                            title={effectiveSurah.name}
+                            playbackError={playbackError}
+                        />
+                    </div>
+                )}
 
                 {/* Timing editor panel */}
                 <TimingEditorPanel

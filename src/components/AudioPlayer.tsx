@@ -55,11 +55,11 @@ export const AudioPlayer = ({
   }, [playbackError, t]);
 
   return (
-    <div className="relative rounded-2xl sm:rounded-3xl border border-border/80 bg-card/90 backdrop-blur-xl p-3 sm:p-4 shadow-xl transition-all">
-      <div className="flex flex-col gap-2">
+    <div className="w-full border-t border-border/80 bg-card/95 shadow-lg backdrop-blur-xl">
+      <div className="mx-auto flex max-w-5xl flex-col gap-1.5 px-3 py-2 sm:px-4">
         {/* Top: optional title or scrubber */}
-        <div className="flex items-center gap-3">
-          <span className="text-[11px] sm:text-xs font-mono text-muted-foreground w-10 text-right shrink-0">
+        <div className="flex items-center gap-2">
+          <span className="w-9 shrink-0 text-right font-mono text-[10px] text-muted-foreground sm:text-xs">
             {formatTime(currentTime)}
           </span>
           <Slider
@@ -70,20 +70,21 @@ export const AudioPlayer = ({
             className="flex-1 cursor-pointer"
             aria-label="Progreso del audio"
           />
-          <span className="text-[11px] sm:text-xs font-mono text-muted-foreground w-10 shrink-0">
+          <span className="w-9 shrink-0 font-mono text-[10px] text-muted-foreground sm:text-xs">
             {formatTime(duration)}
           </span>
         </div>
 
         {/* Bottom controls row */}
-        <div className="flex items-center justify-between gap-2 mt-1">
+        <div className="mt-0 flex items-center justify-between gap-2">
           {/* Left: Restart & Rewind 5s */}
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 items-center gap-1">
+            {title && <span className="mr-1 max-w-[7rem] truncate text-xs font-medium text-foreground sm:max-w-[12rem]">{title}</span>}
             <Button
               variant="ghost"
               size="icon"
               onClick={onRestart}
-              className="h-8 w-8 sm:h-9 sm:w-9 rounded-full text-muted-foreground hover:text-foreground transition-colors"
+              className="h-8 w-8 rounded-full text-muted-foreground transition-colors hover:text-foreground"
               title="Reiniciar"
               aria-label="Reiniciar audio"
             >
@@ -94,7 +95,7 @@ export const AudioPlayer = ({
                 variant="ghost"
                 size="icon"
                 onClick={() => onSkip(-5)}
-                className="h-8 w-8 sm:h-9 sm:w-9 rounded-full text-muted-foreground hover:text-foreground transition-colors"
+                className="h-8 w-8 rounded-full text-muted-foreground transition-colors hover:text-foreground"
                 title="Retroceder 5 segundos"
                 aria-label="Retroceder 5 segundos"
               >
@@ -108,7 +109,7 @@ export const AudioPlayer = ({
             <Button
               onClick={onToggle}
               size="icon"
-              className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:scale-105 active:scale-95 transition-all"
+              className="h-9 w-9 rounded-full bg-primary text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:scale-95"
               aria-label={isPlaying ? "Pausar recitación" : "Reproducir recitación"}
             >
               {isPlaying ? (
@@ -126,7 +127,7 @@ export const AudioPlayer = ({
                 variant="ghost"
                 size="icon"
                 onClick={() => onSkip(5)}
-                className="h-8 w-8 sm:h-9 sm:w-9 rounded-full text-muted-foreground hover:text-foreground transition-colors"
+                className="h-8 w-8 rounded-full text-muted-foreground transition-colors hover:text-foreground"
                 title="Adelantar 5 segundos"
                 aria-label="Adelantar 5 segundos"
               >

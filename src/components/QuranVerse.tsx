@@ -188,7 +188,19 @@ export const QuranVerse = memo(({
             {/* Verse header with number, audio control, and copy action */}
             <div className="flex items-center justify-between mb-8 px-1">
                 {/* Ayah number medallion */}
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
+                    {onPlayVerse && !editMode && (
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => (isThisVersePlaying ? onPauseVerse?.() : onPlayVerse(verseIndex))}
+                            className="h-8 w-8 rounded-full text-primary transition-all hover:bg-primary/10"
+                            title={isThisVersePlaying ? "Pausar aleya" : "Escuchar aleya"}
+                            aria-label={isThisVersePlaying ? "Pausar aleya" : "Escuchar aleya"}
+                        >
+                            {isThisVersePlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                        </Button>
+                    )}
                     {verse.verseNumber && (
                         <div
                             className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-secondary/50 border border-border/80 shadow-2xs group-hover:border-primary/40 transition-colors"
@@ -201,20 +213,8 @@ export const QuranVerse = memo(({
                     )}
                 </div>
 
-                {/* Actions: Play verse & Copy */}
+                {/* Copy action */}
                 <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
-                    {onPlayVerse && !editMode && (
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => (isThisVersePlaying ? onPauseVerse?.() : onPlayVerse(verseIndex))}
-                            className="h-8 w-8 rounded-full hover:bg-primary/10 text-primary transition-all"
-                            title={isThisVersePlaying ? "Pausar aleya" : "Escuchar aleya"}
-                            aria-label={isThisVersePlaying ? "Pausar aleya" : "Escuchar aleya"}
-                        >
-                            {isThisVersePlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
-                        </Button>
-                    )}
                     <Button
                         variant="ghost"
                         size="icon"
