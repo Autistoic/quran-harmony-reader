@@ -42,6 +42,9 @@
     "listenSurah": "Escuchar sura",
     "analyzeWord": "Analizar",
     "copied": "Aleya copiada al portapapeles",
+    "copyVerseLink": "Copiar enlace a la aleya {surah}:{verse}",
+    "verseLinkCopied": "Enlace de la aleya copiado al portapapeles",
+    "verseLinkCopyError": "No se pudo copiar el enlace de la aleya",
     "audioPlaybackError": "No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo."
   },
   "theme": {

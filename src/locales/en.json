@@ -42,6 +42,9 @@
     "listenSurah": "Listen to surah",
     "analyzeWord": "Analyze",
     "copied": "Verse copied to clipboard",
+    "copyVerseLink": "Copy link to verse {surah}:{verse}",
+    "verseLinkCopied": "Verse link copied to clipboard",
+    "verseLinkCopyError": "Could not copy verse link",
     "audioPlaybackError": "Audio could not be played. Check your connection and try again."
   },
   "theme": {

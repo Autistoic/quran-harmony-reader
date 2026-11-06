@@ -75,6 +75,20 @@ export const QuranVerse = memo(({
         }
     };
 
+    const handleCopyVerseLink = async () => {
+        const verseNumber = verse.verseNumber ?? verseIndex + 1;
+        const url = new URL(window.location.href);
+        url.searchParams.set('surah', String(surahId));
+        url.hash = `verse-${verseNumber}`;
+
+        try {
+            await navigator.clipboard.writeText(url.toString());
+            toast.success(t("reader.verseLinkCopied"));
+        } catch {
+            toast.error(t("reader.verseLinkCopyError"));
+        }
+    };
+
     const arabicFontSizeClass = {
         normal: 'text-2xl md:text-3xl leading-[2.2]',
         large: 'text-3xl md:text-4xl leading-[2.5]',
@@ -184,7 +198,7 @@ export const QuranVerse = memo(({
     const isThisVersePlaying = !!isPlaying && currentWord?.verseIndex === verseIndex;
 
     return (
-        <article className="py-7 md:py-9 border-b border-border/50 last:border-b-0 group transition-colors">
+        <article id={`verse-${verse.verseNumber ?? verseIndex + 1}`} className="scroll-mt-24 py-7 md:py-9 border-b border-border/50 last:border-b-0 group transition-colors">
             {/* Verse header with number, audio control, and copy action */}
             <div className="flex items-center justify-between mb-8 px-1">
                 {/* Ayah number medallion */}
@@ -201,16 +215,17 @@ export const QuranVerse = memo(({
                             {isThisVersePlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
                         </Button>
                     )}
-                    {verse.verseNumber && (
-                        <div
-                            className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-secondary/50 border border-border/80 shadow-2xs group-hover:border-primary/40 transition-colors"
-                            title={`Aleya ${surahId}:${verse.verseNumber}`}
-                        >
-                            <span className="text-xs font-bold text-primary">
-                                {surahId}:{verse.verseNumber}
-                            </span>
-                        </div>
-                    )}
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleCopyVerseLink}
+                        className="h-8 rounded-xl border-primary/25 bg-primary/5 px-2.5 text-xs font-semibold tracking-wide text-primary shadow-none transition-all hover:border-primary/45 hover:bg-primary/10 active:scale-95"
+                        title={t("reader.copyVerseLink", { surah: surahId, verse: verse.verseNumber ?? verseIndex + 1 })}
+                        aria-label={t("reader.copyVerseLink", { surah: surahId, verse: verse.verseNumber ?? verseIndex + 1 })}
+                    >
+                        {surahId}:{verse.verseNumber ?? verseIndex + 1}
+                    </Button>
                 </div>
 
                 {/* Copy action */}
