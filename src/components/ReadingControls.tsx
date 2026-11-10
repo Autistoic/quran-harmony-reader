@@ -1,8 +1,9 @@
 import React from "react";
-import { Type, Languages, BookOpenText, Play } from "lucide-react";
+import { Type, Languages, BookOpenText, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { Surah, surahs } from "@/data/surahs";
 
 interface ReadingControlsProps {
   fontSize: "normal" | "large" | "xlarge";
@@ -14,6 +15,8 @@ interface ReadingControlsProps {
   showVerseTranslation: boolean;
   onToggleVerseTranslation: () => void;
   onListen: () => void;
+  currentSurah?: Surah;
+  onNavigateSurah?: (surah: Surah) => void;
   className?: string;
 }
 
@@ -27,9 +30,14 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
   showVerseTranslation,
   onToggleVerseTranslation,
   onListen,
+  currentSurah,
+  onNavigateSurah,
   className,
 }) => {
   const { t } = useTranslation();
+  const currentSurahIndex = currentSurah ? surahs.findIndex((surah) => surah.id === currentSurah.id) : -1;
+  const previousSurah = currentSurahIndex > 0 ? surahs[currentSurahIndex - 1] : null;
+  const nextSurah = currentSurahIndex >= 0 && currentSurahIndex < surahs.length - 1 ? surahs[currentSurahIndex + 1] : null;
 
   return (
     <div
@@ -86,6 +94,32 @@ export const ReadingControls: React.FC<ReadingControlsProps> = ({
 
       {/* Visibility Toggles */}
       <div className="flex flex-wrap items-center justify-end gap-1.5">
+        {onNavigateSurah && (
+          <>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => previousSurah && onNavigateSurah(previousSurah)}
+              disabled={!previousSurah}
+              className="h-8 w-8 rounded-xl"
+              title={previousSurah ? `${t("nav.previous")} ${previousSurah.name}` : t("nav.previous")}
+              aria-label={previousSurah ? `${t("nav.previous")} ${previousSurah.name}` : t("nav.previous")}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => nextSurah && onNavigateSurah(nextSurah)}
+              disabled={!nextSurah}
+              className="h-8 w-8 rounded-xl"
+              title={nextSurah ? `${t("nav.next")} ${nextSurah.name}` : t("nav.next")}
+              aria-label={nextSurah ? `${t("nav.next")} ${nextSurah.name}` : t("nav.next")}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </>
+        )}
         <Button
           variant="secondary"
           size="sm"

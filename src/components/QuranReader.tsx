@@ -90,12 +90,12 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                 <div className="absolute inset-0 bg-radial from-primary via-transparent to-transparent" />
             </div>
 
-            <main className="relative mx-auto max-w-5xl px-4 py-4 md:py-6">
-                {/* Surah Navigation selector & prev/next */}
+            <div className="relative mx-auto flex w-full max-w-[82rem] flex-col items-stretch gap-3 px-4 py-4 md:py-6 xl:flex-row xl:items-start xl:gap-6">
                 {onNavigate && (
                     <SurahNavigation currentSurah={effectiveSurah} onNavigate={onNavigate} />
                 )}
 
+                <main className="min-w-0 w-full max-w-5xl flex-1">
                 {/* Surah Header with Bismillah banner */}
                 <SurahHeader surah={effectiveSurah} />
 
@@ -110,6 +110,8 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                     showVerseTranslation={showTranslation}
                     onToggleVerseTranslation={toggleTranslation}
                     onListen={startSurahPlayback}
+                    currentSurah={effectiveSurah}
+                    onNavigateSurah={onNavigate}
                 />
 
                 {/* Verses Container */}
@@ -184,7 +186,8 @@ export const QuranReader = ({ surah, onNavigate }: QuranReaderProps) => {
                         ? 'Modo edición activo: tocá una palabra árabe para ajustar sus tiempos.'
                         : 'Tocá cualquier palabra para escucharla o analizar sus letras. Las palabras se iluminan armónicamente con el audio.'}
                 </p>
-            </main>
+                </main>
+            </div>
         </div>
     );
 };
