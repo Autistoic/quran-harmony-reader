@@ -22,9 +22,9 @@ export const Navbar = () => {
           className="group flex shrink-0 items-center gap-2.5 rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Quran Harmony Reader - Inicio"
         >
-          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all shadow-xs">
+          {/* <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all shadow-xs">
             <BookOpen className="h-5 w-5" />
-          </div>
+          </div> */}
           <div className="hidden flex-col sm:flex">
             <div className="flex items-center gap-1.5">
               <span className="font-semibold text-sm sm:text-base tracking-tight text-foreground group-hover:text-primary transition-colors">
@@ -72,7 +72,7 @@ export const Navbar = () => {
 
         {/* Right: Controls & Preferences */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          {isQuran && <PrayerTimes />}
+          {/* {isQuran && <PrayerTimes />} */}
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
