@@ -5,8 +5,15 @@ import { ThemeToggle } from "./ThemeToggle";
 import { PrayerTimes } from "./PrayerTimes";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { Surah } from "@/data/surahs";
+import { SurahSelector } from "./SurahSelector";
 
-export const Navbar = () => {
+interface NavbarProps {
+  currentSurah?: Surah;
+  onNavigateSurah?: (surah: Surah) => void;
+}
+
+export const Navbar = ({ currentSurah, onNavigateSurah }: NavbarProps) => {
   const location = useLocation();
   const { t } = useTranslation();
 
@@ -42,6 +49,13 @@ export const Navbar = () => {
 
         {/* Center: Navigation segmented control */}
         <nav aria-label={t("nav.primary") || "Main navigation"} className="flex shrink-0 items-center rounded-xl border border-border/70 bg-card p-1 shadow-2xs">
+          {isQuran && currentSurah && onNavigateSurah && (
+            <SurahSelector
+              currentSurah={currentSurah}
+              onNavigate={onNavigateSurah}
+              className="xl:hidden"
+            />
+          )}
           <Link
             to="/"
             aria-label="Surahs"

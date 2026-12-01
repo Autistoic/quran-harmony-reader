@@ -33,7 +33,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors">
-      <Navbar />
+      <Navbar currentSurah={currentSurah} onNavigateSurah={handleSurahNavigate} />
       <QuranReader
         surah={currentSurah}
         onNavigate={handleSurahNavigate}
